@@ -1289,8 +1289,22 @@ class AdminController extends Controller
     {
         $yudisiumSiding->load(['student.user', 'periode']);
 
+        // Cari sidang berikutnya berdasarkan ID dalam periode yang sama
+        $nextSiding = YudisiumSiding::where('periode_id', $yudisiumSiding->periode_id)
+            ->where('id', '>', $yudisiumSiding->id)
+            ->orderBy('id', 'asc')
+            ->first();
+
+        // Cari sidang sebelumnya berdasarkan ID dalam periode yang sama
+        $previousSiding = YudisiumSiding::where('periode_id', $yudisiumSiding->periode_id)
+            ->where('id', '<', $yudisiumSiding->id)
+            ->orderBy('id', 'desc')
+            ->first();
+
         return view('admin.yudisium-sidings.show', [
             'siding' => $yudisiumSiding,
+            'nextSiding' => $nextSiding,
+            'previousSiding' => $previousSiding,
         ]);
     }
 
